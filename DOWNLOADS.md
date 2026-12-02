@@ -8,6 +8,48 @@ no macros · no charts · formula cells locked, input cells unlocked.
 
 ---
 
+## M. School Sports Uniform Sales & Payment Management System
+
+17 tabs · 75,907 formulas · 217 named ranges · 7,622 unlocked input cells.
+For the teacher, clerk, accounts office or school shop that sells sports
+uniforms over a counter — and for anybody selling school kit by size, in
+**Rs.**, to parents who pay in instalments. Every sale joined to every
+payment by one generated **Sale ID**, so a parent who pays Rs. 1,500 of a
+Rs. 4,200 set today and the rest in two instalments has **one honest
+balance** instead of three arguments in November: a sales register that
+**fetches the price from the size-wise Price List instead of letting it be
+typed**, a payment history where every instalment, concession, correction
+and refund is a new row against the original sale and the sale itself is
+never edited, a printable **receipt per instalment** and a per-student
+statement, a chase list that sorts the unpaid oldest first and splits by
+class for the staff room, a student search that answers the question asked
+at the counter, a deposit register for what actually reached the bank —
+**deliberately never joined to individual sales** — a cash reconciliation
+that asks you to count the drawer and shows the gap, **stock derived per
+size** from opening, receipts, write-offs and sales so it is never a number
+anybody types over, twelve months of sales and collections by size and by
+class, and an audit trail of every concession, duplicate and unverified
+deposit with who recorded it and why.
+
+| File | What it is | Size |
+|---|---|---|
+| [**school-uniform-sales-payment-manager.xlsx**](https://github.com/arbabkhan007/Excel/raw/refs/heads/arena/89c8bec5-excel/download/school-uniform-sales-payment-manager.xlsx) | Sample-filled demo — a whole fake school ("Al-Hikmah Public School", Lahore, session 2026-27, 500 sales to 498 students across 13 classes, Rs. 887,550 billed, Rs. 94,900 still owed, 77 sales past the chase window, 22 overpaid, size 42 at zero stock with 40 on order, 2 unverified deposits, a duplicate sale and a delivery 8 units short) so you can see every alert work | 0.94 MB |
+| [**school-uniform-sales-payment-manager-blank.xlsx**](https://github.com/arbabkhan007/Excel/raw/refs/heads/arena/89c8bec5-excel/download/school-uniform-sales-payment-manager-blank.xlsx) | Empty version — the one you sell / start using | 0.90 MB |
+| [**school-uniform-sales-payment-manager-source.zip**](https://github.com/arbabkhan007/Excel/raw/refs/heads/arena/89c8bec5-excel/download/school-uniform-sales-payment-manager-source.zip) | Python source that builds both files | 288 KB |
+
+Docs: [README_UNIFORM.md](README_UNIFORM.md) · [SOURCE_CODE_UNIFORM.md](SOURCE_CODE_UNIFORM.md) — [download the source doc](https://github.com/arbabkhan007/Excel/raw/refs/heads/arena/89c8bec5-excel/SOURCE_CODE_UNIFORM.md) (500 KB)
+
+**It does not talk to a bank, and nothing here syncs with school
+software.** Not JazzCash, not Easypaisa, not a fee portal: you type the
+transaction reference off the parent's screen, and a deposit is marked
+verified when a **human has seen the slip**. There is no student roll
+import, no fee module, no SMS reminder and nothing that updates itself
+overnight — you enter what happened and the formulas do the arithmetic.
+Stock is only ever as good as what was recorded, which is why free issues
+and damaged pieces are movement types of their own.
+
+---
+
 ## L. Ultimate Landscaping & Lawn Care Business Manager
 
 23 tabs · 172,546 formulas · 662 named ranges · 37,123 unlocked input cells.

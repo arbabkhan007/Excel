@@ -2000,12 +2000,233 @@ LANDSCAPING = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Product M - school sports uniform sales
+# ---------------------------------------------------------------------------
+
+_UNI = "uniform_spreadsheet"
+
+UNIFORM_SECTIONS = [
+    ("1. Run it",
+     "Save the files below keeping these exact paths, then run the one "
+     "liner. Nothing else is needed - no project file, no build step.\n\n"
+     "```bash\n"
+     "pip install XlsxWriter\n"
+     "python build_uniform_workbook.py\n"
+     "```\n\n"
+     "The workbook lands in "
+     "`output/School Sports Uniform Sales & Payment Management System.xlsx`.",
+     ["build_uniform_workbook.py"]),
+    ("2. The package",
+     "Configuration, the formula template engine, cell formats, the "
+     "sheet writer, the cross sheet names and the worked example. "
+     "These are the parts every tab leans on. `config.py` holds the "
+     "school, the session, the size table with its own cost and sale "
+     "price per size, the payment methods, the alert thresholds and "
+     "every disclaimer - so a primary school selling two sizes and a "
+     "higher secondary selling nine can both be matched without "
+     "touching a formula.",
+     [f"{_UNI}/__init__.py",
+      f"{_UNI}/__main__.py",
+      f"{_UNI}/cli.py",
+      f"{_UNI}/config.py",
+      f"{_UNI}/layout.py",
+      f"{_UNI}/formats.py",
+      f"{_UNI}/writer.py",
+      f"{_UNI}/names.py",
+      f"{_UNI}/sample_data.py",
+      f"{_UNI}/build.py"]),
+    ("3. Shared column factories",
+     "The helpers every register uses: the automatic Sale ID, "
+     "payment, deposit and stock receipt numbers, date and month "
+     "keys, ranking columns, the alert conditional formats, and the "
+     "price and size lookups that turn a size into a sale price, a "
+     "cost and a stock position.",
+     [f"{_UNI}/sheets/__init__.py",
+      f"{_UNI}/sheets/common.py"]),
+    ("4. Settings and the two front pages",
+     "Settings & Lists is the only tab that has to be filled in "
+     "before anything else works: the school, the session, the "
+     "person in charge, the cash limit before banking, the chase "
+     "window and twenty-one drop-down lists. The Dashboard is the "
+     "centrepiece - money taken today, cash in hand against cash "
+     "banked, what is still owed and by whom, sizes that have run "
+     "out, and a matrix that counts every alert on six registers. "
+     "Getting Started explains the Sale ID and is honest about what "
+     "the workbook is not.",
+     [f"{_UNI}/sheets/settings.py",
+      f"{_UNI}/sheets/dashboard.py",
+      f"{_UNI}/sheets/getting_started.py"]),
+    ("5. The sale, and the price it came from",
+     "Workflow one, and the decision the rest of the product rests "
+     "on. The Price List is the single place a size has a price; the "
+     "Sales Entry register mints the Sale ID, fetches the price for "
+     "the size rather than letting it be typed, and works out what "
+     "is still owed from the payments booked against it.",
+     [f"{_UNI}/sheets/prices.py",
+      f"{_UNI}/sheets/sales.py"]),
+    ("6. Part payments, and the receipt",
+     "Workflow two, and the half of this product a sales log does "
+     "not have. A parent pays Rs. 1,500 of a Rs. 4,200 set today and "
+     "the rest in two instalments: every payment is a row against "
+     "the original Sale ID, so the balance moves and the sale is "
+     "never edited after the fact. The Daily Summary closes the day "
+     "and the Print Receipt tab prints the slip the parent takes "
+     "home, numbered instalment by instalment.",
+     [f"{_UNI}/sheets/payments.py",
+      f"{_UNI}/sheets/daily.py",
+      f"{_UNI}/sheets/receipt.py"]),
+    ("7. Finding a student, and chasing the balance",
+     "Workflow three. Student Search finds every sale for a name, a "
+     "class or a section; the Student Statement prints one "
+     "student's full history on a page you can hand over; Pending "
+     "Payments is the chase list, oldest unpaid first, with the "
+     "class teacher's copy at the bottom.",
+     [f"{_UNI}/sheets/students.py",
+      f"{_UNI}/sheets/statement.py",
+      f"{_UNI}/sheets/pending.py"]),
+    ("8. Cash, and the bank",
+     "Workflow four, and the one that stops money going missing. "
+     "The Deposit Register records what was actually banked, never "
+     "joined to a sale in either direction; Cash Reconciliation "
+     "asks what is in the drawer and shows the difference against "
+     "what the registers say should be there. Money taken is not "
+     "money banked, and the workbook refuses to pretend otherwise.",
+     [f"{_UNI}/sheets/deposits.py",
+      f"{_UNI}/sheets/reconcile.py"]),
+    ("9. Stock, by size",
+     "Workflow five. Stock on hand is derived - opening, plus every "
+     "stock receipt, minus everything written off, minus everything "
+     "sold - so it is never a number anybody types over. The Stock "
+     "Receipts register takes deliveries, damage write-offs, free "
+     "issues and corrections, each with a reason; Inventory shows "
+     "the size that has run out while the sales are still going "
+     "through.",
+     [f"{_UNI}/sheets/inventory.py",
+      f"{_UNI}/sheets/receipts.py"]),
+    ("10. What the year looked like",
+     "Sales Reports puts twelve months of sales, collections, "
+     "outstanding money and stock movement into one picture, with a "
+     "size-by-size and class-by-class breakdown underneath. The "
+     "Audit Trail reads the registers themselves - every "
+     "concession, correction, refund, duplicate and unverified "
+     "deposit, with who recorded it and why.",
+     [f"{_UNI}/sheets/reports.py",
+      f"{_UNI}/sheets/audit.py"]),
+    ("11. The quality tools",
+     "Not shipped with the workbook, but the reason it can be "
+     "trusted: a static validator that checks the Sale ID and size "
+     "joins in both directions and holds the seven technical "
+     "decisions to account, a bracket and placeholder checker, a "
+     "specification checker and a sample data checker that both run "
+     "before the file is written, and a recalculation harness that "
+     "really evaluates every formula.",
+     ["tools/validate_uniform_workbook.py",
+      "tools/check_parens.py",
+      "tools/check_uniform_specs.py",
+      "tools/check_uniform_sample.py",
+      "tools/recalc_check.py"]),
+]
+
+UNIFORM = {
+    "package": _UNI,
+    "builder": "build_uniform_workbook.py",
+    "doc": "README_UNIFORM.md",
+    "tabs": 17,
+    "title": "School Sports Uniform Sales & Payment Management System",
+    "subtitle": ("Complete source code of the generator that writes the "
+                 "`.xlsx` product."),
+    "output": "SOURCE_CODE_UNIFORM.md",
+    "closing": ("**Activate the first tab** and close the file - the "
+                "buyer should land on the Dashboard, not on Settings."),
+    "engine_heading": "Ranking columns instead of a hidden engine",
+    "intro": [
+        "A single Python package that writes a **17 tab**, "
+        "**75,907 formula** Excel workbook for the teacher or clerk "
+        "who sells sports uniforms at a school gate: the sale, the "
+        "part payment, the receipt the parent takes home, the chase "
+        "list, the cash that has to be banked and the stock that has "
+        "to be reordered. Amounts are in **Rs.** and every total is "
+        "live. Document author is **Novality Store**; every formula "
+        "cell is locked and every sheet protected with the password "
+        "**`premium`**, while the cells you are meant to type in "
+        "stay open.",
+        "",
+        "**A sale is never edited after the fact.** The Sale ID is "
+        "generated by the workbook, never typed, and a part payment "
+        "is a new row against that ID rather than a correction to "
+        "the sale. Three instalments against one uniform set are "
+        "three receipts, three dates and three amounts, and the "
+        "balance falls out of the arithmetic. That is the difference "
+        "between this and a sales log: a parent can ask what is "
+        "still owed six weeks later and the answer is on the screen, "
+        "not in somebody's memory.",
+        "",
+        "**The price is fetched, not typed.** A size has one price, "
+        "on the Price List, and the sale reads it. Nobody "
+        "undercharges by Rs. 300 because they remembered last "
+        "year's rate, and changing a price is one cell rather than a "
+        "conversation with every person who writes receipts.",
+        "",
+        "**Money taken is not money banked.** Cash in hand is what "
+        "the registers say you collected minus what the Deposit "
+        "Register says you banked, and Cash Reconciliation asks you "
+        "to count the drawer and shows the gap. Deposits are never "
+        "joined to sales in either direction, because a bank slip "
+        "covers whatever was in the bag that morning and pretending "
+        "otherwise is how a shortfall gets hidden.",
+        "",
+        "**Stock is derived.** Opening, plus receipts, minus "
+        "write-offs, minus everything sold, size by size. The "
+        "example data deliberately runs size 42 down to exactly zero "
+        "with a 40-unit order outstanding, so you can see what the "
+        "workbook does when the sales are still coming in and the "
+        "shelf is empty.",
+        "",
+        "Nothing is hard coded. The school, the session, the person "
+        "in charge, the size table and its cost and sale price per "
+        "size, the classes, the sections, the payment methods, the "
+        "online channels, the cash limit before banking, the chase "
+        "window, every alert threshold and all twenty-one drop-down "
+        "lists are settings, not assumptions.",
+        "",
+        "Two things it refuses to do, deliberately. It does not talk "
+        "to a bank, a card machine or any payment gateway - a "
+        "deposit is marked verified when a human has seen the slip, "
+        "and not before. And nothing in the file syncs with school "
+        "management software or sends an SMS: you enter what "
+        "happened and the formulas do the arithmetic. The Getting "
+        "Started tab says both in plain words and the validator "
+        "fails the build if any cell claims otherwise.",
+        "",
+        "Pure Python, one dependency. Tested on XlsxWriter 3.2.0 and "
+        "on the much older 0.3.0, so it does not rely on anything "
+        "recent. The workbook itself is Excel 2010 safe \u2014 no "
+        "dynamic arrays, no `XLOOKUP`, no `IFS`, nothing that needs "
+        "array entry \u2014 and it opens in Google Sheets, "
+        "LibreOffice and Numbers.",
+        "",
+        "```bash",
+        "python build_uniform_workbook.py --help",
+        "",
+        "  -o, --output PATH     where to write the file",
+        "  --blank               no example data, just the empty workbook",
+        "  --rows N              rows of capacity in the big registers",
+        "  --today YYYY-MM-DD    pretend it is this date (for the example)",
+        "  --quiet               no progress output",
+        "```",
+    ],
+    "sections": UNIFORM_SECTIONS,
+}
+
+
 PRODUCTS = {"pet": PET, "social": SOCIAL, "meal": MEAL,
             "cleaning": CLEANING, "handmade": HANDMADE,
             "salon": SALON, "daycare": DAYCARE,
             "airbnb": AIRBNB, "wedding": WEDDING,
             "inventory": INVENTORY,
-            "landscaping": LANDSCAPING}
+            "landscaping": LANDSCAPING,
+            "uniform": UNIFORM}
 
 
 # ---------------------------------------------------------------------------

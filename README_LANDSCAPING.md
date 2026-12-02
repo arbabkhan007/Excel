@@ -1,6 +1,6 @@
 # Ultimate Landscaping & Lawn Care Business Manager — generator
 
-> **This repository holds eleven spreadsheet products** built on the same
+> **This repository holds twelve spreadsheet products** built on the same
 > engine, with the same conventions, the same author (Novality Store)
 > and the same `premium` sheet protection:
 >
@@ -35,6 +35,9 @@
 >   `build_inventory_workbook.py`, 23 tabs.
 > * **Ultimate Landscaping & Lawn Care Business Manager** —
 >   this README, `build_landscaping_workbook.py`, 23 tabs.
+> * **School Sports Uniform Sales & Payment Management System** —
+>   [README_UNIFORM.md](README_UNIFORM.md),
+>   `build_uniform_workbook.py`, 17 tabs.
 >
 > Every download is listed in one place in
 > [DOWNLOADS.md](DOWNLOADS.md).
